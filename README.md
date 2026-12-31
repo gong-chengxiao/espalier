@@ -85,6 +85,7 @@ The index lives in memory and has no on-disk format.
 | `src/hnsw_base.cc` | HNSW construction (through hnswlib), the flat graph format, incremental insertion |
 | `src/espalier_core.cc` | Visibility encodings, filtered search, layout programs, lifecycle operations |
 | `tests/` | Unit tests |
+| `experiments/` | Code of the experiments in the paper, independent of the library |
 
 ## Tests
 
@@ -92,8 +93,13 @@ The index lives in memory and has no on-disk format.
 for t in tests/test_*.py; do python "$t"; done
 ```
 
+## Paper
+
+The design and its evaluation are described in the paper "Espalier: Efficient Vector Search over Versioned and Branching Data".
+[`experiments/`](experiments/README.md) contains the code of its experiments, including the preparation of the datasets.
+
 ## License
 
 Espalier is licensed under the [Apache License 2.0](LICENSE). Graph construction uses
-[hnswlib](https://github.com/nmslib/hnswlib), and `src/hnsw_base.cc` contains code adapted from it. hnswlib is also licensed under the
-Apache License 2.0.
+[hnswlib](https://github.com/nmslib/hnswlib), and `src/hnsw_base.cc` and `experiments/src/hnsw_base.cc` contain code adapted from it.
+hnswlib is also licensed under the Apache License 2.0.
